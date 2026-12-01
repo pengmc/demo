@@ -16,3 +16,9 @@ release.properties
 
 # os
 .DS_Store
+
+# RocketMQ 运行数据、日志
+rmq-broker-logs/
+rmq-broker-store/
+nohup.out
+*.log
