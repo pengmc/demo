@@ -57,7 +57,7 @@ jobs:
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
-          script: | 
+          script: |  
             cd /opt/demo1 
             docker pull ${{ secrets.ACR_REGISTRY }}/pengmc/demo1:latest
             docker stop demo1 || true 
