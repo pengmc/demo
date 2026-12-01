@@ -57,9 +57,5 @@ jobs:
           scp_source: target/*.jar
           scp_target: /opt/demo1/app.jar
           script: |
-            cd /opt/demo1 
-            docker build -t demo1:latest .
-#            docker pull ${{ secrets.ACR_REGISTRY }}/pengmc/demo1:latest
-            docker stop demo1 || true 
-            docker rm demo1 || true 
-            docker run -d --name demo1 -p 8080:8080 demo1:latest
+            cd /opt/demo1
+            docker compose up -d --build
