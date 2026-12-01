@@ -1,0 +1,96 @@
+stages:
+  - build
+  - test
+  - package
+  - deploy
+
+variables:
+  MAVEN_CLI_OPTS: "--batch-mode --errors --fail-at-end --show-version"
+  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+
+default:
+  image: maven:3.9-eclipse-temurin-17
+  cache:
+    key: "$CI_COMMIT_REF_SLUG"
+    paths:
+      - .m2/repository/
+
+# ── 编译 ──────────────────────────────────────────
+compile:
+  stage: build
+  script:
+    - mvn $MAVEN_CLI_OPTS clean compile
+
+# ── 单元测试 ──────────────────────────────────────
+unit-test:
+  stage: test
+  script:
+    - mvn $MAVEN_CLI_OPTS test
+  artifacts:
+    when: always
+    reports:
+      junit: target/surefire-reports/*.xml
+    paths:
+      - target/site/jacoco/
+    expire_in: 1 week
+
+# ── 打包 Fat JAR ──────────────────────────────────
+package-jar:
+  stage: package
+  needs: ["unit-test"]
+  script:
+    - mvn $MAVEN_CLI_OPTS -DskipTests package
+  artifacts:
+    paths:
+      - target/*.jar
+    expire_in: 1 week
+
+# ── 构建并推送 Docker 镜像 ─────────────────────────
+docker-build:
+  stage: package
+  needs: ["package-jar"]
+  image: docker:27
+  services:
+    - name: docker:27-dind
+      alias: docker
+  variables:
+    DOCKER_HOST: tcp://docker:2376
+    DOCKER_TLS_CERTDIR: "/certs"
+  before_script:
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
+  script:
+    - docker pull "$CI_REGISTRY_IMAGE:$CI_DEFAULT_BRANCH" || true
+    - >
+      docker build
+      --cache-from "$CI_REGISTRY_IMAGE:$CI_DEFAULT_BRANCH"
+      --label "org.opencontainers.image.revision=$CI_COMMIT_SHA"
+      -t "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHA"
+      -t "$CI_REGISTRY_IMAGE:$CI_DEFAULT_BRANCH" .
+    - docker push "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHA"
+    - docker push "$CI_REGISTRY_IMAGE:$CI_DEFAULT_BRANCH"
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_TAG
+
+# ── 部署（示例：Kubernetes）───────────────────────
+deploy-production:
+  stage: deploy
+  image: alpine:latest
+  needs: ["docker-build"]
+  when: manual
+  allow_failure: false
+  script:
+    - echo "Deploy skipped — 本次仅展示构建与镜像信息"
+    - echo "Image: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA"
+    - echo "Commit: $CI_COMMIT_SHA"
+#    - kubectl set image deployment/my-app
+#      my-app=$CI_REGISTRY_IMAGE:$CI_COMMIT_SHA
+#      --namespace=$K8S_NAMESPACE
+#    - kubectl rollout status deployment/my-app
+#      --namespace=$K8S_NAMESPACE
+#      --timeout=180s
+  environment:
+    name: production
+    url: http://localhost:8080
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

@@ -1,0 +1,18 @@
+# RocketMQ data & log
+rmq-broker-logs/
+rmq-broker-store/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# maven
+target/
+!src/main/resources/**
+pom.xml.tag
+pom.xml.releaseBackup
+release.properties
+
+# os
+.DS_Store

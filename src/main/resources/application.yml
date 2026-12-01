@@ -1,0 +1,62 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: provider-service  # 这一行你没写！！
+  jackson:
+    deserialization:
+      accept-empty-string-as-null-object: true
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/test_db?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: root
+    password: 200102
+
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+      config:
+        server-addr: 127.0.0.1:8848
+  # redis
+  redis:
+    host: 127.0.0.1
+    port: 6379
+    password:
+    database: 0
+  # 本地没有RabbitMQ，直接禁用
+  rabbitmq:
+    host: 127.0.0.1
+    port: 5672
+    username: admin
+    password: 123456
+
+rocketmq:
+  name-server: 127.0.0.1:9876
+
+  producer:
+    group: order-producer-group
+    send-message-timeout: 5000
+    retry-times-when-send-failed: 1
+    retry-times-when-send-async-failed: 0
+    max-message-size: 4194304
+
+jwt:
+  secret: abc123456abc123456abc123456abc123456abc123456abc123456
+  expire: 3600000
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      table-prefix: t_  # 👈 告诉 MP，所有实体类默认去查前面加了 t_ 的表
+flyway:
+  enabled: true
+  baseline-on-migrate: true
+  locations: classpath:db/migration
+  validate-on-migrate: true
+logging:
+  level:
+    org.apache.rocketmq: DEBUG
