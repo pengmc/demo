@@ -37,15 +37,15 @@ jobs:
           username: ${{ secrets.ACR_USERNAME }}
           password: ${{ secrets.ACR_PASSWORD }}
 
-      - name: Build and push
-        uses: docker/build-push-action@v5
-        with:
-          context: .
-          push: true
-          tags: ${{ secrets.ACR_REGISTRY }}/pengmc/demo1:latest
-          # 【重点修复这两个参数，解决ACR个人版manifest报错】
-          provenance: false
-          sbom: false
+#      - name: Build and push
+#        uses: docker/build-push-action@v5
+#        with:
+#          context: .
+#          push: true
+#          tags: ${{ secrets.ACR_REGISTRY }}/pengmc/demo1:latest
+#          # 【重点修复这两个参数，解决ACR个人版manifest报错】
+#          provenance: false
+#          sbom: false
 
   deploy:
     needs: build-and-docker
@@ -59,7 +59,8 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |  
             cd /opt/demo1 
-            docker pull ${{ secrets.ACR_REGISTRY }}/pengmc/demo1:latest
+            docker build -t demo1:latest .
+#            docker pull ${{ secrets.ACR_REGISTRY }}/pengmc/demo1:latest
             docker stop demo1 || true 
             docker rm demo1 || true 
             docker run -d --name demo1 -p 8080:8080 ${{ secrets.ACR_REGISTRY }}/pengmc/demo1:latest
