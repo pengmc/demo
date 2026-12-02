@@ -30,11 +30,11 @@ jobs:
           mkdir -p /opt/demo1
           cp target/*.jar Dockerfile docker-compose.yml /opt/demo1/
 
-          - name: Docker build & up
-            run: |
-              cd /opt/demo1
-              docker build -t pengmc/demo1:latest .
-              docker-compose up -d
+      - name: Docker build & up
+        run: |
+          cd /opt/demo1
+          docker build -t pengmc/demo1:latest .
+          docker-compose up -d
 
   #      - name: Set up Docker Buildx
 #        uses: docker/setup-buildx-action@v3
