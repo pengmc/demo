@@ -1,8 +1,4 @@
-permissions:
-  contents: read
-
 name: SpringBoot Build & Docker
-
 on:
   push:
     branches: [ master ]
@@ -33,7 +29,6 @@ jobs:
         run: |
           mkdir -p ~/demo1
           rm -rf ~/demo1/broker.conf
-          
           cp target/*.jar Dockerfile docker-compose.yml broker.conf ~/demo1/
 
       - name: Docker build & up
@@ -42,17 +37,12 @@ jobs:
           # 【关键修复】停止并删除compose所有容器+卷，解决ContainerConfig报错
           docker-compose down -v || true
           docker build -t pengmc/demo1:latest .
-#          docker-compose up -d --build
           COMPOSE_HTTP_TIMEOUT=120 DOCKER_BUILDKIT=0 docker-compose up -d
 
-
-
-  #      - name: Set up Docker Buildx
+#      - name: Set up Docker Buildx
 #        uses: docker/setup-buildx-action@v3
 #        with:
 #          driver: docker
-
-
 
 #      - name: Login to Aliyun ACR
 #        uses: docker/login-action@v3
@@ -60,7 +50,7 @@ jobs:
 #          registry: ${{ secrets.ACR_REGISTRY }}
 #          username: ${{ secrets.ACR_USERNAME }}
 #          password: ${{ secrets.ACR_PASSWORD }}
-#
+
 #      - name: Build and push
 #        uses: docker/build-push-action@v5
 #        with:
