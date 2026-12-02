@@ -56,19 +56,23 @@ services:
     environment:
       - RABBITMQ_DEFAULT_USER=admin
       - RABBITMQ_DEFAULT_PASS=123456
-      - RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS=+M true +MMscs 256000
+#      - RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS=+M true +MMscs 256000
+      - RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS="+MMscs 1024"
     volumes:
       - rabbitmq-data:/var/lib/rabbitmq
-    restart: "no"
-    healthcheck:
-      test: ["CMD", "rabbitmqctl", "status"]
-      interval: 5s
-      timeout: 3s
-      retries: 10
+#    restart: "no"
+    restart: unless-stopped
+
+    #    healthcheck:
+#      test: ["CMD", "rabbitmqctl", "status"]
+#      interval: 5s
+#      timeout: 3s
+#      retries: 10
     networks:
       - demo-net
 
-#  rmqnamesrv:
+
+  #  rmqnamesrv:
 #    image: apache/rocketmq:5.3.2
 #    container_name: rmqnamesrv
 #    ports:
