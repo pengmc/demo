@@ -31,15 +31,15 @@ spring:
     username: admin
     password: 123456
 
-rocketmq:
-  name-server: 127.0.0.1:9876
-
-  producer:
-    group: order-producer-group
-    send-message-timeout: 5000
-    retry-times-when-send-failed: 1
-    retry-times-when-send-async-failed: 0
-    max-message-size: 4194304
+#rocketmq:
+#  name-server: 127.0.0.1:9876
+#
+#  producer:
+#    group: order-producer-group
+#    send-message-timeout: 5000
+#    retry-times-when-send-failed: 1
+#    retry-times-when-send-async-failed: 0
+#    max-message-size: 4194304
 
 jwt:
   secret: abc123456abc123456abc123456abc123456abc123456abc123456

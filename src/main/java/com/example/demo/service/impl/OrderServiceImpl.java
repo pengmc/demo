@@ -64,14 +64,14 @@ public class OrderServiceImpl implements OrderService {
 
         try {
         // 发送延迟消息，30分钟
-        SendResult result = rocketMQTemplate.syncSend(
-                "order_delay_topic",
-                MessageBuilder.withPayload(msg).build(),
-                3000,
-                3  // 延迟等级 16 = 30分钟
-        );
-        System.out.println("MQ发送结果：" + result.getSendStatus());
-        System.out.println("msgId：" + result.getMsgId());
+//        SendResult result = rocketMQTemplate.syncSend(
+//                "order_delay_topic",
+//                MessageBuilder.withPayload(msg).build(),
+//                3000,
+//                3  // 延迟等级 16 = 30分钟
+//        );
+//        System.out.println("MQ发送结果：" + result.getSendStatus());
+//        System.out.println("msgId：" + result.getMsgId());
     } catch (Exception e) {
         e.printStackTrace();
     }

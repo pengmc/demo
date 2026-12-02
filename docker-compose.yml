@@ -26,22 +26,22 @@ services:
     networks:
       - demo-net
 
-  nacos:
-    image: nacos/nacos-server:v2.5.3
-    container_name: nacos
-    ports:
-      - "8848:8848"
-      - "9848:9848"
-      - "9849:9849"
-    environment:
-      - MODE=standalone
-      - JVM_XMS=128m
-      - JVM_XMX=256m
-    volumes:
-      - nacos-data:/home/nacos/data
-    restart: unless-stopped
-    networks:
-      - demo-net
+#  nacos:
+#    image: nacos/nacos-server:v2.5.3
+#    container_name: nacos
+#    ports:
+#      - "8848:8848"
+#      - "9848:9848"
+#      - "9849:9849"
+#    environment:
+#      - MODE=standalone
+#      - JVM_XMS=128m
+#      - JVM_XMX=256m
+#    volumes:
+#      - nacos-data:/home/nacos/data
+#    restart: unless-stopped
+#    networks:
+#      - demo-net
 
   rabbitmq:
     image: rabbitmq:3-management-alpine
@@ -64,46 +64,46 @@ services:
     networks:
       - demo-net
 
-  # RocketMQ NameServer 【修复：JAVA_OPT 覆盖默认堆】
-  rmqnamesrv:
-    image: apache/rocketmq:5.3.2
-    container_name: rmqnamesrv
-    ports:
-      - "9876:9876"
-    environment:
-      JAVA_OPT: "-server -Xms128m -Xmx256m"
-    command: sh mqnamesrv
-    restart: unless-stopped
-    healthcheck:
-      test: ["CMD", "nc", "-z", "rmqnamesrv", "9876"]
-      interval: 5s
-      timeout: 3s
-      retries: 10
-    networks:
-      - demo-net
-
-  # RocketMQ Broker + Proxy 【修复：JAVA_OPT 覆盖默认堆】
-  rmqbroker:
-    image: apache/rocketmq:5.3.2
-    container_name: rmqbroker
-    ports:
-      - "10911:10911"
-      - "10909:10909"
-      - "10912:10912"
-    environment:
-      JAVA_OPT: "-server -Xms128m -Xmx256m"
-    command: >
-      sh mqbroker
-      -n rmqnamesrv:9876
-      --enable-proxy
-      -c /home/rocketmq/rocketmq-5.3.2/conf/broker.conf
-    volumes:
-      - ./broker.conf:/home/rocketmq/rocketmq-5.3.2/conf/broker.conf
-    depends_on:
-      - rmqnamesrv
-    restart: unless-stopped
-    networks:
-      - demo-net
+#  # RocketMQ NameServer 【修复：JAVA_OPT 覆盖默认堆】
+#  rmqnamesrv:
+#    image: apache/rocketmq:5.3.2
+#    container_name: rmqnamesrv
+#    ports:
+#      - "9876:9876"
+#    environment:
+#      JAVA_OPT: "-server -Xms128m -Xmx256m"
+#    command: sh mqnamesrv
+#    restart: unless-stopped
+#    healthcheck:
+#      test: ["CMD", "nc", "-z", "rmqnamesrv", "9876"]
+#      interval: 5s
+#      timeout: 3s
+#      retries: 10
+#    networks:
+#      - demo-net
+#
+#  # RocketMQ Broker + Proxy 【修复：JAVA_OPT 覆盖默认堆】
+#  rmqbroker:
+#    image: apache/rocketmq:5.3.2
+#    container_name: rmqbroker
+#    ports:
+#      - "10911:10911"
+#      - "10909:10909"
+#      - "10912:10912"
+#    environment:
+#      JAVA_OPT: "-server -Xms128m -Xmx256m"
+#    command: >
+#      sh mqbroker
+#      -n rmqnamesrv:9876
+#      --enable-proxy
+#      -c /home/rocketmq/rocketmq-5.3.2/conf/broker.conf
+#    volumes:
+#      - ./broker.conf:/home/rocketmq/rocketmq-5.3.2/conf/broker.conf
+#    depends_on:
+#      - rmqnamesrv
+#    restart: unless-stopped
+#    networks:
+#      - demo-net
 
   demo1:
     build: .
