@@ -28,10 +28,7 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
         with:
-          driver: docker-container
-          driver-opts: |
-            image=registry.cn-hangzhou.aliyuncs.com/docker/buildkit:v0.18.0
-        timeout-minutes: 5
+          driver: docker
 
 
 
