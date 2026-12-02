@@ -30,13 +30,13 @@ jobs:
       - name: 准备部署目录
         run: |
           mkdir -p ~/demo1
+          rm -rf ~/demo1/broker.conf
           cp target/*.jar Dockerfile docker-compose.yml broker.conf ~/demo1/
 
       - name: Docker build & up
         run: |
           cd ~/demo1
           # 【关键修复】停止并删除compose所有容器+卷，解决ContainerConfig报错
-          rm -rf ~/demo1/broker.conf
           docker-compose down -v || true
           docker build -t pengmc/demo1:latest .
           docker-compose up -d
