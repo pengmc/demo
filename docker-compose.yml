@@ -118,9 +118,9 @@ services:
       - "8080:8080"
     restart: unless-stopped
     depends_on:
-      - nacos
+#      - nacos
       - rabbitmq
-      - rmqnamesrv
+#      - rmqnamesrv
     networks:
       - demo-net
 
