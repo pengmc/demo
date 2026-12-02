@@ -31,7 +31,8 @@ services:
     environment:
       - RABBITMQ_DEFAULT_USER=admin
       - RABBITMQ_DEFAULT_PASS=123456
-
+      # 限制rabbitmq内存上限，最大256MB
+      - RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS=+M true +MMscs 256000
     volumes:
       - rabbitmq-data:/var/lib/rabbitmq
     restart: unless-stopped
@@ -50,14 +51,15 @@ services:
     ports:
       - "9876:9876"
     environment:
-      MAX_HEAP_SIZE: 128M   # 原来默认是512M/1G，改成128M
+      MAX_HEAP_SIZE: 128M
       HEAP_NEWSIZE: 64M
     command: sh mqnamesrv
     restart: unless-stopped
     networks:
       - demo-net
     healthcheck:
-      test: ["CMD", "nc", "-z", "127.0.0.1", "9876"]
+      # ✅ 修复：容器内不能用127.0.0.1，改用服务名
+      test: ["CMD", "nc", "-z", "rmqnamesrv", "9876"]
       interval: 5s
       timeout: 3s
       retries: 10
@@ -73,35 +75,18 @@ services:
     environment:
       MAX_HEAP_SIZE: 256M
       HEAP_NEWSIZE: 128M
-    # 👉 重要：把 192.168.x.x 替换成你本机真实局域网IP！
     command: >
       sh mqbroker
       -n rmqnamesrv:9876
       --enable-proxy
       -c /home/rocketmq/rocketmq-5.3.2/conf/broker.conf
     volumes:
-      # 如果你不想外挂配置，可以直接把下面conf内容写到command里；推荐外挂
       - ./broker.conf:/home/rocketmq/rocketmq-5.3.2/conf/broker.conf
     depends_on:
       - rmqnamesrv
     restart: unless-stopped
     networks:
       - demo-net
-
-  # RocketMQ Dashboard（可视化后台，可选）
-#  rmq-dashboard:
-#    image: apacherocketmq/rocketmq-dashboard:latest
-#    container_name: rmq-dashboard
-#    ports:
-#      - "8081:8080"
-#    environment:
-#      rocketmq.namesrv.addr: rmqnamesrv:9876
-#      server.port: 8080
-#    depends_on:
-#      - rmqnamesrv
-#    restart: unless-stopped
-#    networks:
-#      - demo-net
 
   demo1:
     build: .
