@@ -17,17 +17,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set JAVA_HOME
+      - name: Kill middleware to free memory
         run: |
-          echo "JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64" >> $GITHUB_ENV
-          echo "/usr/lib/jvm/java-17-openjdk-amd64/bin" >> $GITHUB_PATH
+          cd /home/runneruser/demo1
+          docker compose kill nacos rmqnamesrv rmqbroker rabbitmq || true
 
       - name: Maven build
-        run: mvn clean package -DskipTests
         env:
-          # 设置maven jvm参数，堆内存：2G，根据你服务器内存调整
-          MAVEN_OPTS: "-Xms512m -Xmx2g"
-          run: mvn clean package -DskipTests -Dmaven.javadoc.skip=true -T 1C
+          MAVEN_OPTS: "-Xms128m -Xmx512m"
+        run: mvn clean package -DskipTests
 
       - name: 准备部署目录
         run: |
