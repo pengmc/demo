@@ -19,11 +19,11 @@ spring:
     password:
     database: 0
   # 本地没有RabbitMQ，直接禁用
-  #  rabbitmq:
-  #    host: rabbitmq
-  #    port: 5672
-  #    username: admin
-  #    password: 123456
+    rabbitmq:
+      host: rabbitmq
+      port: 5672
+      username: admin
+      password: 123456
   # cloud:
   #   nacos:
   #     discovery:
