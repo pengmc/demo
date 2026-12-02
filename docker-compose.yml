@@ -119,6 +119,7 @@ services:
 
 volumes:
   nacos-data:
+  mysql-data:
   rabbitmq-data:
 networks:
   demo-net:
