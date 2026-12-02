@@ -130,7 +130,7 @@ services:
       - demo-net
 
 volumes:
-  nacos-data:
+#  nacos-data:
   mysql-data:
   rabbitmq-data:
   redis-data:
