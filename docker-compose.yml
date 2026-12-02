@@ -1,5 +1,4 @@
 version: '3.8'
-
 services:
   nacos:
     image: nacos/nacos-server:v2.5.3
@@ -41,6 +40,66 @@ services:
     networks:
       - demo-net
 
+  # RocketMQ NameServer
+  rmqnamesrv:
+    image: apache/rocketmq:5.3.2
+    container_name: rmqnamesrv
+    ports:
+      - "9876:9876"
+    environment:
+      MAX_HEAP_SIZE: 256M
+      HEAP_NEWSIZE: 128M
+    command: sh mqnamesrv
+    restart: unless-stopped
+    networks:
+      - demo-net
+    healthcheck:
+      test: ["CMD", "nc", "-z", "127.0.0.1", "9876"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # RocketMQ Broker + Proxy
+  rmqbroker:
+    image: apache/rocketmq:5.3.2
+    container_name: rmqbroker
+    ports:
+      - "10911:10911"
+      - "10909:10909"
+      - "10912:10912"
+    environment:
+      MAX_HEAP_SIZE: 512M
+      HEAP_NEWSIZE: 256M
+    # 👉 重要：把 192.168.x.x 替换成你本机真实局域网IP！
+    command: >
+      sh mqbroker
+      -n rmqnamesrv:9876
+      --enable-proxy
+      -c /home/rocketmq/rocketmq-5.3.2/conf/broker.conf
+    volumes:
+      # 如果你不想外挂配置，可以直接把下面conf内容写到command里；推荐外挂
+      - ./broker.conf:/home/rocketmq/rocketmq-5.3.2/conf/broker.conf
+    depends_on:
+      - rmqnamesrv
+    restart: unless-stopped
+    networks:
+      - demo-net
+
+  # RocketMQ Dashboard（可视化后台，可选）
+#  rmq-dashboard:
+#    image: apacherocketmq/rocketmq-dashboard:latest
+#    container_name: rmq-dashboard
+#    ports:
+#      - "8081:8080"
+#    environment:
+#      rocketmq.namesrv.addr: rmqnamesrv:9876
+#      server.port: 8080
+#    depends_on:
+#      - rmqnamesrv
+#    restart: unless-stopped
+#    networks:
+#      - demo-net
+
   demo1:
     build: .
     container_name: demo1
@@ -50,6 +109,7 @@ services:
     depends_on:
       - nacos
       - rabbitmq
+      - rmqnamesrv
     networks:
       - demo-net
 
