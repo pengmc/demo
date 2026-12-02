@@ -30,9 +30,9 @@ jobs:
         with:
           driver: docker-container
           driver-opts: |
-            image=moby/buildkit:latest
-          buildkitd-flags: --allow-insecure-entitlement network.host
-        timeout-minutes: 3
+            image=registry.cn-hangzhou.aliyuncs.com/docker/buildkit:v0.18.0
+        timeout-minutes: 5
+
 
 
       - name: Login to Aliyun ACR
