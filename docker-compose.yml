@@ -57,7 +57,7 @@ services:
       - RABBITMQ_DEFAULT_USER=admin
       - RABBITMQ_DEFAULT_PASS=123456
 #      - RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS=+M true +MMscs 256000
-      - RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS=+MMscs 1024
+      - RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS=+MMscs 256
 
     volumes:
       - rabbitmq-data:/var/lib/rabbitmq
