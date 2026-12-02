@@ -25,6 +25,7 @@ services:
     restart: unless-stopped
     networks:
       - demo-net
+
   nacos:
     image: nacos/nacos-server:v2.5.3
     container_name: nacos
@@ -63,14 +64,14 @@ services:
     networks:
       - demo-net
 
-  # RocketMQ NameServer（重点修复这里！用JAVA_OPT_EXT限制堆128-256M）
+  # RocketMQ NameServer 【修复：JAVA_OPT 覆盖默认堆】
   rmqnamesrv:
     image: apache/rocketmq:5.3.2
     container_name: rmqnamesrv
     ports:
       - "9876:9876"
     environment:
-      JAVA_OPT_EXT: "-server -Xms128m -Xmx256m"
+      JAVA_OPT: "-server -Xms128m -Xmx256m"
     command: sh mqnamesrv
     restart: unless-stopped
     healthcheck:
@@ -81,7 +82,7 @@ services:
     networks:
       - demo-net
 
-  # RocketMQ Broker + Proxy
+  # RocketMQ Broker + Proxy 【修复：JAVA_OPT 覆盖默认堆】
   rmqbroker:
     image: apache/rocketmq:5.3.2
     container_name: rmqbroker
@@ -90,7 +91,7 @@ services:
       - "10909:10909"
       - "10912:10912"
     environment:
-      JAVA_OPT_EXT: "-server -Xms128m -Xmx256m"
+      JAVA_OPT: "-server -Xms128m -Xmx256m"
     command: >
       sh mqbroker
       -n rmqnamesrv:9876
@@ -122,5 +123,6 @@ volumes:
   mysql-data:
   rabbitmq-data:
   redis-data:
+
 networks:
   demo-net:
