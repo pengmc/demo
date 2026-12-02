@@ -99,11 +99,11 @@
         </dependency>
 
         <!-- 替换你原来一长段rocketmq -->
-        <dependency>
-            <groupId>org.apache.rocketmq</groupId>
-            <artifactId>rocketmq-spring-boot-starter</artifactId>
-            <version>2.2.3</version>
-        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>org.apache.rocketmq</groupId>-->
+<!--            <artifactId>rocketmq-spring-boot-starter</artifactId>-->
+<!--            <version>2.2.3</version>-->
+<!--        </dependency>-->
 
         <!-- Spring Security -->
         <dependency>
