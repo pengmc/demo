@@ -31,7 +31,6 @@ jobs:
         run: |
           mkdir -p ~/demo1
           cp target/*.jar Dockerfile docker-compose.yml broker.conf ~/demo1/
-#          cp docker-compose.yml Dockerfile broker.conf ~/demo1/
 
       - name: Docker build & up
         run: |
