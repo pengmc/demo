@@ -14,11 +14,11 @@ services:
     volumes:
       - nacos-data:/home/nacos/data
     restart: unless-stopped
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://127.0.0.1:8848/nacos/actuator/health"]
-      interval: 5s
-      timeout: 3s
-      retries: 10
+#    healthcheck:
+#      test: ["CMD", "curl", "-f", "http://127.0.0.1:8848/nacos/actuator/health"]
+#      interval: 5s
+#      timeout: 3s
+#      retries: 10
     networks:
       - demo-net
 
