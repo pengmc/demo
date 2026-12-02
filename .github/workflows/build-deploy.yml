@@ -36,6 +36,7 @@ jobs:
         run: |
           cd ~/demo1
           # 【关键修复】停止并删除compose所有容器+卷，解决ContainerConfig报错
+          rm -rf ~/demo1/broker.conf
           docker-compose down -v || true
           docker build -t pengmc/demo1:latest .
           docker-compose up -d
