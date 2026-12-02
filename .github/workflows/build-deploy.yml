@@ -37,7 +37,7 @@ jobs:
           # 【关键修复】停止并删除compose所有容器+卷，解决ContainerConfig报错
           docker-compose down -v || true
           docker build -t pengmc/demo1:latest .
-          COMPOSE_HTTP_TIMEOUT=120 DOCKER_BUILDKIT=0 docker-compose up -d
+          COMPOSE_HTTP_TIMEOUT=120 DOCKER_BUILDKIT=0 docker-compose up -d --build
 
 #      - name: Set up Docker Buildx
 #        uses: docker/setup-buildx-action@v3
