@@ -1,6 +1,6 @@
 services:
   nacos:
-    image: swr.cn-north-4.myhuaweicloud.com/ddn-k8s/docker.io/nacos/nacos-server:v2.5.3-linuxarm64
+    image: nacos/nacos-server:v2.5.3
     container_name: nacos
     ports:
       - "8848:8848"

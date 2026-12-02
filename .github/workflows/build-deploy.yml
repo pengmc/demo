@@ -30,6 +30,10 @@ jobs:
           mkdir -p ~/demo1
           cp target/*.jar Dockerfile docker-compose.yml ~/demo1/
 
+      - name: 清理旧容器
+        run: |
+          docker rm -f demo1 || true
+
       - name: Docker build & up
         run: |
           cd ~/demo1
