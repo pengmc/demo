@@ -19,6 +19,8 @@
     </properties>
 
 
+
+
     <dependencies>
         <!-- web -->
         <dependency>
@@ -110,25 +112,12 @@
         </dependency>
         <!-- jjwt 你已经有了，不用再加 -->
 
-        <dependency>
-            <groupId>com.alibaba.cloud</groupId>
-            <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
-        </dependency>
-        <!-- openfeign -->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.alibaba.cloud</groupId>
-            <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
-        </dependency>
 
-        <dependency>
-            <groupId>org.springdoc</groupId>
-            <artifactId>springdoc-openapi-ui</artifactId>
-            <version>1.6.14</version> <!-- 适配 Spring Boot 2.7.x -->
-        </dependency>
+        <!-- openfeign -->
+
+
+
+
 
 
 
@@ -148,6 +137,8 @@
 
 
     <build>
+        <finalName>app</finalName>
+
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
