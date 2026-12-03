@@ -42,6 +42,9 @@ public class GoodsServiceImpl implements GoodsService {
 
     public Goods getGoods(Integer id){
         Goods goods = goodsMapper.selectById(id);
+        if (goods == null) {
+            throw new RuntimeException("商品不存在");
+        }
         List<Skus> skus= skusMapper.selectList(
                 Wrappers.<Skus>lambdaQuery()
                 .eq(Skus::getGoodId, id)

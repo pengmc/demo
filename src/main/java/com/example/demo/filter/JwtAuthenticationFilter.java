@@ -27,18 +27,15 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
-        String path = request.getServletPath();
-        // 登录、注册、登出直接跳过JWT校验
-        if("/auth/login".equals(path) || "/auth/logout".equals(path) || "/auth/register".equals(path)){
+        String uri = request.getRequestURI();
+        if(uri.startsWith("/auth/login") || uri.startsWith("/auth/logout") || uri.startsWith("/auth/register")){
             filterChain.doFilter(request, response);
             return;
         }
 
         String token = request.getHeader("Authorization");
         if(token == null || !token.startsWith("Bearer ")){
-            response.setContentType("application/json;charset=utf-8");
-            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-            response.getWriter().write("{\"code\":401,\"msg\":\"未携带token\"}");
+            filterChain.doFilter(request, response);
             return;
         }
         String jwt = token.substring(7);
@@ -46,15 +43,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         try {
             claims = jwtUtil.parseToken(jwt);
         }catch (Exception e){
-            response.setContentType("application/json;charset=utf-8");
-            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-            response.getWriter().write("{\"code\":401,\"msg\":\"token解析失败\"}");
+            filterChain.doFilter(request, response);
             return;
         }
         if(jwtUtil.isExpired(claims)){
-            response.setContentType("application/json;charset=utf-8");
-            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-            response.getWriter().write("{\"code\":401,\"msg\":\"token已过期\"}");
+            filterChain.doFilter(request, response);
             return;
         }
         String username = claims.getSubject();
