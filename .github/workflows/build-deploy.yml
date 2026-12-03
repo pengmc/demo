@@ -35,7 +35,7 @@ jobs:
         run: |
           cd ~/demo1
           # 【关键修复】停止并删除compose所有容器+卷，解决ContainerConfig报错
-          docker-compose down -v || true
+          docker-compose down || true
           docker build -t pengmc/demo1:latest .
           COMPOSE_HTTP_TIMEOUT=120 DOCKER_BUILDKIT=0 docker-compose up -d --build
 
